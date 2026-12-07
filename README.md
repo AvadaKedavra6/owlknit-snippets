@@ -11,7 +11,7 @@
 
 ---
 
-OwlKnit for VS Code runs a small language server that reads your Services, Controllers and Components while you type. It knows the whole OwlKnit 1.2.0 API as Luau types, so it can tell you what `Owl.CreateService` expects, what `Owl.GetService("CoinService")` gives back on the client and which hooks a Controller can use.
+OwlKnit for VS Code runs a small language server that reads your Services, Controllers and Components while you type. It knows the whole OwlKnit 1.2.1 API as Luau types, so it can tell you what `Owl.CreateService` expects, what `Owl.GetService("CoinService")` gives back on the client and which hooks a Controller can use.
 
 It works next to [Luau Language Server](https://marketplace.visualstudio.com/items?itemName=JohnnyMorganz.luau-lsp) and only adds what is specific to OwlKnit.
 
@@ -101,6 +101,22 @@ Click the OwlKnit item in the status bar to jump to any Service, Controller or C
 ## How it works
 
 The extension starts a language server written in TypeScript. It parses every `.lua` and `.luau` file of the workspace with its own error tolerant Luau parser, finds your OwlKnit modules and infers types from them. The OwlKnit API comes from [`definitions/owlknit.d.luau`](definitions/owlknit.d.luau), a Luau type definition file with the documentation of every function. If you contribute to OwlKnit, updating that file is enough to update completions, hovers and checks.
+
+## Installation
+ 
+1. Grab the latest `owlknit-x.x.x.vsix` from the [Releases page](https://github.com/AvadaKedavra6/owlknit-snippets/releases).
+2. In VS Code, open the Extensions view (`Ctrl + Shift + X`), click the `...` at the top right and pick **Install from VSIX...**
+3. Select the file you downloaded, then reload the window if VS Code asks you to.
+ 
+You can also do it from a terminal:
+ 
+```bash
+code --install-extension owlknit-1.0.0.vsix
+```
+ 
+It works the same way in Cursor, VSCodium and Windsurf. To update, install the new `.vsix` over the old one.
+ 
+If your project uses Wally, set `owlknit.packagePath` to `Packages.OwlKnit` in your settings.
 
 ## Links
 

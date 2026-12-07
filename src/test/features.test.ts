@@ -183,3 +183,22 @@ return ShopService
         assert.deepEqual(result, ["wrong-side"]);
     });
 });
+
+describe("OwlKnit 1.2.1", () => {
+    it("knows OwlOnPlayerReadyTimeout and ReadyTimeout", () => {
+        const project = new TestProject();
+        const hooks = labels(project, serverPath, `local Owl = require(game.ReplicatedStorage.OwlKnit)\nlocal ShopService = Owl.CreateService({ Name = "ShopService" })\nfunction ShopService:|`);
+        const keys = labels(project, "/game/src/server/main.server.luau", `local Owl = require(game.ReplicatedStorage.OwlKnit)\nOwl.Start({ | })`);
+        const context = project.add(serverPath, `local Owl = require(game.ReplicatedStorage.OwlKnit)
+local ShopService = Owl.CreateService({ Name = "ShopService" })
+function ShopService:OwlOnPlayerReadyTimeout(plr, seconds)
+	plr:Kick("Too slow")
+end
+return ShopService
+`);
+
+        assert.ok(hooks.includes("OwlOnPlayerReadyTimeout"));
+        assert.ok(keys.includes("ReadyTimeout"));
+        assert.deepEqual(provideDiagnostics(context), []);
+    });
+});

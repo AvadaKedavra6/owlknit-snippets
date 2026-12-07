@@ -1,6 +1,6 @@
 --[[
     OwlKnit for Visual Studio Code
-    Type definitions of the OwlKnit 1.2.0 API
+    Type definitions of the OwlKnit 1.2.1 API
     Made by AvadaKedavra6
     https://github.com/AvadaKedavra6/OwlKnit
 ]]
@@ -168,7 +168,7 @@ export type Owl = {
     --- @docs owl-wait-for-profile
     WaitForProfile: (token: string?) -> Promise<Replica>,
 
-    --- Version of the framework, `"1.2.0"` right now.
+    --- Version of the framework, `"1.2.1"` right now.
     --- @docs owl-version
     Version: string,
 
@@ -2010,6 +2010,9 @@ export type StartConfig = {
     --- Warns when an OwlStart still runs after this many seconds. Off by default.
     StartTimeout: number?,
 
+    --- How long a player can stay not ready before Owl warns and calls OwlOnPlayerReadyTimeout. 60 by default.
+    ReadyTimeout: number?,
+
     --- Middleware for every remote of every Service.
     GlobalMiddleware: MiddlewareConfig?,
 
@@ -2376,7 +2379,7 @@ export type HintOptions = {
 
 --- @docs load-options
 export type LoadOptions = {
-    --- Also loads ModuleScripts in sub folders. Off by default.
+    --- Also loads ModuleScripts in sub folders and modules nested inside other modules. Off by default.
     Deep: boolean?,
 
     --- Only loads the child with this name in each sub folder.
@@ -2431,6 +2434,11 @@ export type ServiceHooks = {
     --- A player is leaving. Their session and profile can still be read.
     --- @docs hook-player-removing
     OwlOnPlayerRemoving: (self: Service, plr: Player) -> (),
+
+    --- The player still isn't ready after ReadyTimeout seconds. Usually their client never started Owl or some player work got stuck, so it's a good place to kick them.
+    --- @param seconds How long Owl waited.
+    --- @docs hook-player-ready-timeout
+    OwlOnPlayerReadyTimeout: (self: Service, plr: Player, seconds: number) -> (),
 
     --- A character spawned.
     --- @docs hook-character-added-server

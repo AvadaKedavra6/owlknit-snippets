@@ -2,7 +2,7 @@
   "name": "owlknit",
   "displayName": "OwlKnit",
   "description": "Language support for the OwlKnit Roblox framework: smart completions, typed hovers, signature help, inlay hints, diagnostics and quick fixes.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "AvadaKedavra6",
   "license": "MIT",
   "icon": "media/icon.png",
