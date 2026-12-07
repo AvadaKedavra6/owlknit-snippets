@@ -1,0 +1,280 @@
+{
+  "OwlKnit require": {
+    "prefix": ["owlrequire", "owlreq"],
+    "description": "Requires OwlKnit from ReplicatedStorage.",
+    "body": [
+      "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")",
+      "local Owl = require(ReplicatedStorage.${1|OwlKnit,Packages.OwlKnit|})",
+      "$0"
+    ]
+  },
+
+  "OwlKnit Service": {
+    "prefix": ["owlservice", "owlsvc"],
+    "description": "A full OwlKnit Service module.",
+    "body": [
+      "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")",
+      "local Owl = require(ReplicatedStorage.${1|OwlKnit,Packages.OwlKnit|})",
+      "",
+      "local ${2:${TM_FILENAME_BASE}} = Owl.CreateService({",
+      "\tName = \"$2\",",
+      "\tDependencies = {},",
+      "\tClient = {},",
+      "})",
+      "",
+      "function $2:OwlInit()",
+      "\t$0",
+      "end",
+      "",
+      "function $2:OwlStart()",
+      "end",
+      "",
+      "return $2"
+    ]
+  },
+
+  "OwlKnit Controller": {
+    "prefix": ["owlcontroller", "owlctl"],
+    "description": "A full OwlKnit Controller module.",
+    "body": [
+      "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")",
+      "local Owl = require(ReplicatedStorage.${1|OwlKnit,Packages.OwlKnit|})",
+      "",
+      "local ${2:${TM_FILENAME_BASE}} = Owl.CreateController({",
+      "\tName = \"$2\",",
+      "\tDependencies = {},",
+      "})",
+      "",
+      "function $2:OwlInit()",
+      "\t$0",
+      "end",
+      "",
+      "function $2:OwlStart()",
+      "end",
+      "",
+      "return $2"
+    ]
+  },
+
+  "OwlKnit Component": {
+    "prefix": ["owlcomponent", "owlcomp"],
+    "description": "A full OwlKnit Component module.",
+    "body": [
+      "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")",
+      "local Owl = require(ReplicatedStorage.${1|OwlKnit,Packages.OwlKnit|})",
+      "",
+      "local ${2:${TM_FILENAME_BASE}} = Owl.Util.Component.new({",
+      "\tTag = \"$2\",",
+      "\tType = \"${3|Server,Client,Shared|}\",",
+      "\tAncestors = { workspace },",
+      "})",
+      "",
+      "function $2:OwlConstruct()",
+      "\t$0",
+      "end",
+      "",
+      "function $2:OwlStart()",
+      "end",
+      "",
+      "function $2:OwlDestroy()",
+      "end",
+      "",
+      "return $2"
+    ]
+  },
+
+  "OwlKnit server entry": {
+    "prefix": ["owlmainserver", "owlserver"],
+    "description": "Server entry script: loads the Services and starts OwlKnit.",
+    "body": [
+      "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")",
+      "local Owl = require(ReplicatedStorage.${1|OwlKnit,Packages.OwlKnit|})",
+      "",
+      "Owl.AddServices(script.Parent.${2:Services})",
+      "",
+      "Owl.Start({",
+      "\t$0",
+      "}):andThen(function()",
+      "\tprint(\"Server ready\")",
+      "end):catch(warn)"
+    ]
+  },
+
+  "OwlKnit client entry": {
+    "prefix": ["owlmainclient", "owlclient"],
+    "description": "Client entry script: loads the Controllers and starts OwlKnit.",
+    "body": [
+      "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")",
+      "local Owl = require(ReplicatedStorage.${1|OwlKnit,Packages.OwlKnit|})",
+      "",
+      "Owl.AddControllers(script.Parent.${2:Controllers})",
+      "",
+      "Owl.Start():andThen(function()",
+      "\tprint(\"Client ready\")$0",
+      "end):catch(warn)"
+    ]
+  },
+
+  "OwlKnit remote function": {
+    "prefix": ["owlremote"],
+    "description": "A validated client function inside a Client table.",
+    "body": [
+      "${1:Name} = Owl.Remote(function(self, plr: Player, ${2:amount}: ${3:number})",
+      "\t$0",
+      "end, {",
+      "\tArgs = { \"$3\" },",
+      "\tRateLimit = ${4:5},",
+      "}),"
+    ]
+  },
+
+  "OwlKnit signal": {
+    "prefix": ["owlsignal"],
+    "description": "A Signal inside a Client table.",
+    "body": [
+      "${1:Name} = Owl.CreateSignal({ Args = { \"${2:string}\" } }),$0"
+    ]
+  },
+
+  "OwlKnit property": {
+    "prefix": ["owlproperty", "owlprop"],
+    "description": "A replicated Property inside a Client table.",
+    "body": [
+      "${1:Name} = Owl.CreateProperty(${2:0}),$0"
+    ]
+  },
+
+  "OwlKnit client error": {
+    "prefix": ["owlerror", "owlclienterror"],
+    "description": "Throws an error the client Promise receives.",
+    "body": [
+      "error(Owl.ClientError(\"${1:NotEnoughCoins}\", \"${2:You don't have enough coins.}\"))$0"
+    ]
+  },
+
+  "OwlKnit GetService": {
+    "prefix": ["owlgetservice", "owlgs"],
+    "description": "Gets a Service (a proxy on the client).",
+    "body": [
+      "local ${1:CoinService} = Owl.GetService(\"$1\")$0"
+    ]
+  },
+
+  "OwlKnit GetController": {
+    "prefix": ["owlgetcontroller", "owlgc"],
+    "description": "Gets a Controller (client only).",
+    "body": [
+      "local ${1:HUDController} = Owl.GetController(\"$1\")$0"
+    ]
+  },
+
+  "OwlKnit OwlInit": {
+    "prefix": ["owlinit"],
+    "description": "OwlInit hook: get other modules and prepare data. Don't yield.",
+    "body": [
+      "function ${1:${TM_FILENAME_BASE}}:OwlInit()",
+      "\t$0",
+      "end"
+    ]
+  },
+
+  "OwlKnit OwlStart": {
+    "prefix": ["owlstart"],
+    "description": "OwlStart hook: connect events and start loops.",
+    "body": [
+      "function ${1:${TM_FILENAME_BASE}}:OwlStart()",
+      "\t$0",
+      "end"
+    ]
+  },
+
+  "OwlKnit OwlOnPlayerReady": {
+    "prefix": ["owlplayerready"],
+    "description": "Server hook: the player's client listens and their profile is loaded.",
+    "body": [
+      "function ${1:${TM_FILENAME_BASE}}:OwlOnPlayerReady(plr: Player)",
+      "\t$0",
+      "end"
+    ]
+  },
+
+  "OwlKnit OwlOnPlayerAdded": {
+    "prefix": ["owlplayeradded"],
+    "description": "Server hook: a player joins.",
+    "body": [
+      "function ${1:${TM_FILENAME_BASE}}:OwlOnPlayerAdded(plr: Player)",
+      "\t$0",
+      "end"
+    ]
+  },
+
+  "OwlKnit OwlOnPlayerRemoving": {
+    "prefix": ["owlplayerremoving"],
+    "description": "Server hook: a player leaves.",
+    "body": [
+      "function ${1:${TM_FILENAME_BASE}}:OwlOnPlayerRemoving(plr: Player)",
+      "\t$0",
+      "end"
+    ]
+  },
+
+  "OwlKnit OwlOnLocalPlayerReady": {
+    "prefix": ["owllocalplayerready"],
+    "description": "Client hook: PlayerGui exists, build your UI here.",
+    "body": [
+      "function ${1:${TM_FILENAME_BASE}}:OwlOnLocalPlayerReady(plr: Player)",
+      "\t$0",
+      "end"
+    ]
+  },
+
+  "OwlKnit Data.Load": {
+    "prefix": ["owldataload", "owldata"],
+    "description": "Loads a player profile with OwlData (server).",
+    "body": [
+      "function ${1:${TM_FILENAME_BASE}}:OwlOnPlayerAdded(plr: Player)",
+      "\tOwl.Util.Data.Load(plr, {",
+      "\t\tStoreName = \"${2:PlayerData}\",",
+      "\t\tTemplate = {",
+      "\t\t\t${3:Coins = 0,}",
+      "\t\t},",
+      "\t\tReplicate = true,",
+      "\t})$0",
+      "end"
+    ]
+  },
+
+  "OwlKnit custom hook": {
+    "prefix": ["owlhook"],
+    "description": "Defines a custom hook.",
+    "body": [
+      "Owl.Hooks.Define(\"Owl${1:OnRoundStarted}\", \"${2:(round: number)}\")$0"
+    ]
+  },
+
+  "OwlKnit Scheduler Every": {
+    "prefix": ["owlevery", "owlscheduler"],
+    "description": "Runs a job every N seconds with the frame-budgeted Scheduler.",
+    "body": [
+      "Owl.Util.Scheduler:Every(${1:1}, function(dt: number)",
+      "\t$0",
+      "end)"
+    ]
+  },
+
+  "OwlKnit test spec": {
+    "prefix": ["owlspec", "owltest"],
+    "description": "An Owl.Test spec module.",
+    "body": [
+      "return function(Test)",
+      "\tlocal describe, it, expect = Test.describe, Test.it, Test.expect",
+      "",
+      "\tdescribe(\"${1:${TM_FILENAME_BASE}}\", function()",
+      "\t\tit(\"${2:works}\", function()",
+      "\t\t\t${0:expect(true).toBe(true)}",
+      "\t\tend)",
+      "\tend)",
+      "end"
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "name": "owlknit",
+  "displayName": "OwlKnit",
+  "description": "Language support for the OwlKnit Roblox framework: smart completions, typed hovers, signature help, inlay hints, diagnostics and quick fixes.",
+  "version": "1.0.0",
+  "publisher": "avadakedavra6",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AvadaKedavra6/owlknit-snippets"
+  },
+  "homepage": "https://owlknit-docs.vercel.app",
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets"
+  ],
+  "keywords": [
+    "roblox",
+    "luau",
+    "lua",
+    "owlknit",
+    "knit",
+    "rojo",
+    "framework",
+    "intellisense",
+    "language server"
+  ],
+  "galleryBanner": {
+    "color": "#16121f",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onLanguage:lua",
+    "onLanguage:luau",
+    "workspaceContains:**/default.project.json",
+    "workspaceContains:**/wally.toml"
+  ],
+  "main": "./out/client/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "luau",
+        "aliases": [
+          "Luau",
+          "luau"
+        ],
+        "extensions": [
+          ".luau"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "owlknit.newService",
+        "title": "New Service",
+        "category": "OwlKnit"
+      },
+      {
+        "command": "owlknit.newController",
+        "title": "New Controller",
+        "category": "OwlKnit"
+      },
+      {
+        "command": "owlknit.newComponent",
+        "title": "New Component",
+        "category": "OwlKnit"
+      },
+      {
+        "command": "owlknit.newSpec",
+        "title": "New Test Spec",
+        "category": "OwlKnit"
+      },
+      {
+        "command": "owlknit.newServerEntry",
+        "title": "New Server Entry Script",
+        "category": "OwlKnit"
+      },
+      {
+        "command": "owlknit.newClientEntry",
+        "title": "New Client Entry Script",
+        "category": "OwlKnit"
+      },
+      {
+        "command": "owlknit.showModules",
+        "title": "Go to Service, Controller or Component",
+        "category": "OwlKnit"
+      },
+      {
+        "command": "owlknit.openDocs",
+        "title": "Open Documentation",
+        "category": "OwlKnit"
+      },
+      {
+        "command": "owlknit.restartServer",
+        "title": "Restart Language Server",
+        "category": "OwlKnit"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "owlknit.new",
+        "label": "OwlKnit"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "owlknit.new",
+          "group": "navigation@9",
+          "when": "explorerResourceIsFolder"
+        }
+      ],
+      "owlknit.new": [
+        {
+          "command": "owlknit.newService",
+          "group": "1_modules@1"
+        },
+        {
+          "command": "owlknit.newController",
+          "group": "1_modules@2"
+        },
+        {
+          "command": "owlknit.newComponent",
+          "group": "1_modules@3"
+        },
+        {
+          "command": "owlknit.newSpec",
+          "group": "2_tests@1"
+        },
+        {
+          "command": "owlknit.newServerEntry",
+          "group": "3_entry@1"
+        },
+        {
+          "command": "owlknit.newClientEntry",
+          "group": "3_entry@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OwlKnit",
+      "properties": {
+        "owlknit.packagePath": {
+          "type": "string",
+          "default": "OwlKnit",
+          "markdownDescription": "Where OwlKnit lives under `ReplicatedStorage`. Used by file templates and by the auto import of `Owl`. Use `Packages.OwlKnit` with Wally."
+        },
+        "owlknit.fileExtension": {
+          "type": "string",
+          "enum": [
+            ".lua",
+            ".luau"
+          ],
+          "default": ".luau",
+          "description": "Extension of the files created by the OwlKnit templates."
+        },
+        "owlknit.completion.autoImport": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Suggests `Owl` in files that don't require OwlKnit yet and adds the `require` line for you."
+        },
+        "owlknit.inlayHints.parameterNames": {
+          "type": "string",
+          "enum": [
+            "none",
+            "literals",
+            "all"
+          ],
+          "enumDescriptions": [
+            "No parameter name hints.",
+            "Hints for literal arguments only, like numbers, strings and tables.",
+            "Hints for every argument."
+          ],
+          "default": "literals",
+          "description": "Shows the parameter names of OwlKnit functions before their arguments."
+        },
+        "owlknit.inlayHints.variableTypes": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Shows the type of locals assigned from OwlKnit, like `local CoinService = Owl.GetService(\"CoinService\")`."
+        },
+        "owlknit.inlayHints.parameterTypes": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Shows the type of hook and callback parameters, like `plr: Player` in `OwlOnPlayerAdded(plr)`."
+        },
+        "owlknit.diagnostics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Checks OwlKnit code: hook typos, unknown Services, wrong options, bad values, missing return..."
+        },
+        "owlknit.diagnostics.unvalidatedRemotes": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Hints on client functions declared without `Owl.Remote(fn, { Args = ... })`."
+        },
+        "owlknit.ignoreGlobs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "Packages",
+            "DevPackages",
+            "ServerPackages",
+            "node_modules",
+            ".git"
+          ],
+          "description": "Folder names skipped when the workspace is indexed."
+        }
+      }
+    },
+    "snippets": [
+      {
+        "language": "lua",
+        "path": "./snippets/owlknit.json"
+      },
+      {
+        "language": "luau",
+        "path": "./snippets/owlknit.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12",
+    "vscode-uri": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.82.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0",
+    "vscode-jsonrpc": "^8.2.1"
+  }
+}
