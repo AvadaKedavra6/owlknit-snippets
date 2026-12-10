@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/icon.png" width="96" alt="OwlKnit">
+  🦉
 </p>
 
 <h1 align="center">OwlKnit for VS Code</h1>
